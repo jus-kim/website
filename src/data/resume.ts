@@ -137,7 +137,7 @@ export const about = {
   location: 'Canada',
   portraitAlt: 'Justin Kim, pixel-art portrait',
   levelTitle: 'Since Sep 2009',
-  levelSuffix: '· years of engineering',
+  levelSuffix: '· Years of Engineering',
   keys: 'W/S ↑↓ move · Enter select · Esc back',
   sections: [
     { label: 'Story', panel: 'story', help: 'A little about me' },

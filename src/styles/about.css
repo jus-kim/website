@@ -10,9 +10,9 @@
 
 .about-page .win { padding: 14px 20px; }
 .about-page .about-help { grid-area: help; display: flex; align-items: center; min-height: 48px; font-size: 17px; }
-.about-page .about-status { grid-area: status; display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 20px; }
+.about-page .about-status { grid-area: status; display: grid; grid-template-columns: 144px minmax(0, 1fr); align-items: center; gap: 20px; }
 .about-status-copy { min-width: 0; }
-.about-portrait { width: 96px; height: 96px; aspect-ratio: 1; border-radius: 4px; box-shadow: 0 0 0 1px #0b1030, inset 0 0 0 1px #ffffff22; image-rendering: pixelated; }
+.about-portrait { width: 144px; height: 144px; aspect-ratio: 1; border-radius: 4px; box-shadow: 0 0 0 1px #0b1030, inset 0 0 0 1px #ffffff22; image-rendering: pixelated; }
 .about-page .about-name { margin: 0; font-size: 24px; line-height: 1.15; font-weight: 600; text-wrap: initial; overflow-wrap: normal; }
 .about-name small { margin-left: 8px; color: var(--tako-orange); font: 500 13px var(--font-mono); }
 .about-stats { display: grid; grid-template-columns: 96px minmax(0, 1fr); margin: 0; font-size: 16px; line-height: 1.5; }
@@ -69,8 +69,8 @@
   .about-menu .cur { font-size: 17px; white-space: nowrap; }
   .game .about-page .about-socials { grid-area: menu; align-self: end; justify-self: stretch; z-index: 1; margin: 0 20px 12px; padding: 10px 0 0; background: none; border: 0; border-top: 1px solid #ffffff22; border-radius: 0; box-shadow: none; animation-delay: calc(3 * 90ms + 120ms); }
   .game .about-page .about-socials .social-links { justify-content: center; gap: 4px 16px; }
-  .about-page .about-status { grid-template-columns: 72px minmax(0, 1fr); }
-  .about-portrait { width: 72px; height: 72px; }
+  .about-page .about-status { grid-template-columns: minmax(0, 128px) max-content; }
+  .about-portrait { width: 100%; height: auto; }
   .about-stats { grid-template-columns: 84px minmax(0, 1fr); }
 }
 
@@ -85,10 +85,15 @@
 }
 
 @media (max-width: 420px) {
-  .about-page .about-status { grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 12px 14px; }
-  .about-portrait { width: 56px; height: 56px; }
+  .about-page .about-status { gap: 12px; padding: 12px 14px; }
   .about-stats { grid-template-columns: 78px minmax(0, 1fr); font-size: 15px; }
   .about-level small { font-size: 12px; }
+}
+
+@media (max-width: 360px) {
+  .about-page .about-status { gap: 10px; padding: 12px; }
+  .about-stats { grid-template-columns: 72px max-content; font-size: 14px; }
+  .about-level small { font-size: 11px; }
 }
 
 @media print {
