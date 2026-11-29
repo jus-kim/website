@@ -9,6 +9,10 @@ function createContext(): AudioContext | undefined {
   try { return Constructor ? new Constructor() : undefined; } catch { return undefined; }
 }
 
+// iOS mutes Web Audio in Silent mode unless the page declares a playback session.
+const audioSession = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+if (audioSession) audioSession.type = 'playback';
+
 const context = createContext();
 const master = context?.createGain();
 if (context && master) {
