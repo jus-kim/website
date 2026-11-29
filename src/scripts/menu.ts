@@ -1,11 +1,8 @@
-import { play, setSound } from './sfx';
+import { play } from './sfx';
 import { navigate } from './transitions';
-import { readStorage, writeStorage } from './storage';
 
 export function initMenus(): void {
   document.documentElement.classList.add('js');
-  const title = document.querySelector<HTMLElement>('[data-title-screen]');
-  const hero = document.querySelector<HTMLElement>('.hero');
   const menus = [...document.querySelectorAll<HTMLElement>('.menuw')];
   const items = (menu: HTMLElement) => [...menu.querySelectorAll<HTMLAnchorElement>('.cur')].filter((element) => !element.closest('[hidden]'));
   const activeMenu = () => menus.find((menu) => !menu.closest('[hidden], [inert]'));
@@ -43,17 +40,12 @@ export function initMenus(): void {
     element.dispatchEvent(new CustomEvent('menu:select', { bubbles: true }));
   }
 
-  if (title && !matchMedia('(prefers-reduced-motion: reduce)').matches && readStorage('session', 'tsSeen') !== '1') {
-    title.hidden = false;
-    if (hero) hero.inert = true;
-  }
   menus.forEach((menu) => {
     const list = items(menu);
     const first = list.find((element) => element.dataset.panel === location.hash.slice(1)
       && document.getElementById(element.dataset.panel)?.hasAttribute('data-section-panel')) ?? list[0];
     if (first) select(first, false, false);
   });
-  if (title && !title.hidden) title.querySelector<HTMLAnchorElement>('.cur')?.focus({ preventScroll: true });
   document.addEventListener('menu:request-select', (event) => {
     const { element, sound = true, focus = true } = (event as CustomEvent<{ element: HTMLElement; sound?: boolean; focus?: boolean }>).detail;
     if (element instanceof HTMLAnchorElement) select(element, sound, focus);
@@ -74,19 +66,6 @@ export function initMenus(): void {
     if (link.getAttribute('aria-disabled') === 'true') {
       event.preventDefault();
       play('buzz');
-    } else if (link.dataset.start) {
-      event.preventDefault();
-      setSound(link.dataset.start === 'on');
-      play('select');
-      writeStorage('session', 'tsSeen', '1');
-      if (title) {
-        title.classList.add('dismissed');
-        title.inert = true;
-        window.setTimeout(() => { title.hidden = true; }, 600);
-      }
-      if (hero) hero.inert = false;
-      const first = hero?.querySelector<HTMLAnchorElement>('.cur');
-      if (first) select(first, false);
     } else if (link.dataset.panel) {
       event.preventDefault();
       select(link, false, true);
@@ -113,10 +92,7 @@ export function initMenus(): void {
     if (!selected) return;
     const index = list.indexOf(selected);
     const key = event.key.toLowerCase();
-    if (key === 'tab' && title && !title.hidden && !title.inert) {
-      event.preventDefault();
-      select(list[(index + (event.shiftKey ? -1 : 1) + list.length) % list.length], false);
-    } else if (key === 'arrowdown' || key === 's' || key === 'arrowup' || key === 'w') {
+    if (key === 'arrowdown' || key === 's' || key === 'arrowup' || key === 'w') {
       event.preventDefault();
       const direction = key === 'arrowdown' || key === 's' ? 1 : -1;
       const next = list[(index + direction + list.length) % list.length];

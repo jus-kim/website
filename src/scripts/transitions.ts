@@ -39,7 +39,6 @@ export function navigate(link: HTMLAnchorElement): void {
 export function initTransitions(): void {
   if (document.documentElement.dataset.page === 'home' && readStorage('session', 'arrive') === 'back') {
     writeStorage('session', 'arrive', null);
-    writeStorage('session', 'tsSeen', '1');
     document.querySelector('.hero')?.classList.add('return');
   }
   window.addEventListener('pageshow', (event) => {

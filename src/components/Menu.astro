@@ -11,7 +11,6 @@ interface MenuItem {
   transition?: 'encounter' | 'back' | 'fold';
   separator?: boolean;
   fanfare?: boolean;
-  start?: 'on' | 'off';
 }
 interface Props {
   items: MenuItem[];
@@ -38,7 +37,6 @@ const { items, label, class: className, index = 0 } = Astro.props;
         data-panel={item.panel}
         data-transition={item.transition}
         data-fanfare={item.fanfare}
-        data-start={item.start}
       >{item.label}</a></li>
     </>)}
   </ul>

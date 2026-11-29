@@ -156,7 +156,7 @@ export function play(name: Sound): void {
 
 export function soundEnabled(): boolean { return enabled; }
 
-export function setSound(value: boolean): void {
+function setSound(value: boolean): void {
   enabled = value;
   writeStorage('local', 'sfx', value ? 'on' : 'off');
   preload();
