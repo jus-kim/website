@@ -64,7 +64,7 @@ const sectionLabel = (id: string) => about.sections.find((section) => section.pa
         <p class="print-only">{resume.summary}</p>
       </Window>
 
-      <Window as="section" class="about-panel" id="quests" index={4} data-section-panel aria-labelledby="quests-heading">
+      <Window as="section" class="about-panel" id="quests" index={4} data-section-panel hidden aria-labelledby="quests-heading">
         <h2 id="quests-heading">{sectionLabel('quests')}</h2>
         <div class="screen-only">
           {about.experience.map((position) => (
@@ -84,7 +84,7 @@ const sectionLabel = (id: string) => about.sections.find((section) => section.pa
         </div>
       </Window>
 
-      <Window as="section" class="about-panel" id="projects" index={4} data-section-panel aria-labelledby="about-projects-heading">
+      <Window as="section" class="about-panel" id="projects" index={4} data-section-panel hidden aria-labelledby="about-projects-heading">
         <h2 id="about-projects-heading">{sectionLabel('projects')}</h2>
         <div class="screen-only">
           {about.projects.map((project) => (
@@ -104,7 +104,7 @@ const sectionLabel = (id: string) => about.sections.find((section) => section.pa
         </div>
       </Window>
 
-      <Window as="section" class="about-panel" id="training" index={4} data-section-panel aria-labelledby="training-heading">
+      <Window as="section" class="about-panel" id="training" index={4} data-section-panel hidden aria-labelledby="training-heading">
         <h2 id="training-heading">{sectionLabel('training')}</h2>
         {about.education.map((education) => (
           <article class="about-entry">
@@ -123,7 +123,7 @@ const sectionLabel = (id: string) => about.sections.find((section) => section.pa
         ))}
       </Window>
 
-      <Window as="section" class="about-panel" id="toolbox" index={4} data-section-panel aria-labelledby="toolbox-heading">
+      <Window as="section" class="about-panel" id="toolbox" index={4} data-section-panel hidden aria-labelledby="toolbox-heading">
         <h2 id="toolbox-heading">{sectionLabel('toolbox')}</h2>
         <div class="about-toolbox screen-only">
           {about.toolbox.map((group) => (
