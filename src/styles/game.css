@@ -13,7 +13,7 @@
 .cur { display: block; position: relative; padding: 4px 0 4px 4px; font-size: 19px; cursor: pointer; }
 .cur.off { color: var(--win-dim); cursor: default; }
 .cur:focus { outline: none; }
-.cur:focus-visible { outline: 2px solid var(--tako-orange); outline-offset: 2px; }
+.game:not(.js) .cur:focus-visible { outline: 2px solid var(--tako-orange); outline-offset: 2px; }
 .cur.sel::before, .game:not(.js) .cur:focus-visible::before { content: ''; position: absolute; left: var(--cursor-left, -42px); top: 50%; width: var(--cursor-width, 32px); height: var(--cursor-height, 18px); transform: translateY(-50%); filter: drop-shadow(2px 2px 0 #10142e); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 14'%3E%3Crect x='0' y='3' width='12' height='8' rx='3' fill='%23fbb45a' stroke='%23000' stroke-width='1.5'/%3E%3Crect x='11' y='5' width='7' height='4' fill='%23c9d0da' stroke='%23000' stroke-width='1.2'/%3E%3Cpath d='M18 5 L25 7 L18 9 Z' fill='%23e8eef6' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E") no-repeat center/contain; animation: cursor-bob .5s steps(2) infinite alternate; }
 .game:not(.js) .menuw:has(.cur:focus-visible) .cur.sel:not(:focus-visible)::before { content: none; }
 .help { font-size: 17px; min-height: 48px; display: flex; align-items: center; }
