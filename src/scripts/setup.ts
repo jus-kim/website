@@ -61,7 +61,7 @@ if (page) {
     activeTab = tab;
     play('select');
     updateTabs();
-    if (list && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (list) {
       list.classList.remove('swap');
       void list.offsetWidth;
       list.classList.add('swap');

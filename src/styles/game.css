@@ -41,9 +41,6 @@
 @keyframes fade-out { to { opacity: 1; } }
 @media (hover: none) { .keys { display: none; } }
 @media (max-width: 420px) { .game:not([data-page='home']):not([data-page='about']) .cur { --cursor-left: -30px; --cursor-width: 24px; } }
-@media (prefers-reduced-motion: reduce) {
-  .game *, .game *::before, .game *::after { animation: none !important; transition: none !important; }
-}
 @media print {
   .game:root { color-scheme: light; --color-bg: #fff; --color-text: #000; --color-muted: #000; --color-accent: #000; }
   .game, .game body { background: #fff; color: #000; }

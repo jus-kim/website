@@ -3,8 +3,6 @@ import { readStorage, writeStorage } from './storage';
 
 let leaving = false;
 let navigationTimer: number | undefined;
-const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 export function navigate(link: HTMLAnchorElement): void {
   if (leaving) return;
   const transition = link.dataset.transition;
@@ -12,10 +10,6 @@ export function navigate(link: HTMLAnchorElement): void {
   if (transition === 'encounter' && link.hasAttribute('data-fanfare') && soundEnabled()) writeStorage('session', 'fanfare', '1');
   if (transition === 'back' && new URL(link.href).pathname === '/') writeStorage('session', 'arrive', 'back');
   play(transition === 'encounter' ? 'battle' : transition === 'back' ? 'back' : 'select');
-  if (reduced()) {
-    location.assign(link.href);
-    return;
-  }
   if (transition === 'encounter') {
     document.documentElement.classList.add('leaving');
     document.querySelector('.hero')?.classList.add('swirl');

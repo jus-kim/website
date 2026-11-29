@@ -165,4 +165,3 @@
   .setup-page .setup-tab { padding: 6px 8px; font-size: 15px; }
 }
 
-@media (prefers-reduced-motion: reduce) { .setup-list.swap { animation: none !important; } }
