@@ -50,7 +50,7 @@ const hasProjects = (await getProjects()).some((project) => !project.data.draft)
   .logo { display: block; width: 104px; animation: logo-float 4s ease-in-out infinite; }
   h1 { margin: 0; font-size: clamp(34px, 6vw, 52px); font-weight: 800; letter-spacing: .04em; }
   .tagline { margin: -8px 0 0; font: 500 clamp(10px, calc((100vw - 32px) / 25.6), 16px) var(--font-mono); white-space: nowrap; color: #dfe5f5; text-shadow: var(--win-shadow); letter-spacing: .01em; }
-  .typed { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; letter-spacing: normal; animation: type-line 1.8s steps(42) .5s both; }
+  .typed { display: inline-block; white-space: nowrap; vertical-align: bottom; letter-spacing: normal; animation: type-line 1.8s steps(42) .5s both; }
   :global(.game .home-menu), :global(.game .start-menu) { width: 220px; text-align: left; padding: 10px 18px 10px 22px; --cursor-left: -46px; --cursor-width: 36px; --cursor-height: 20px; }
   :global(.game .home-menu ul), :global(.game .start-menu ul) { padding: 4px 0; }
   :global(.home-menu li), :global(.start-menu li) { line-height: 1; }
@@ -60,7 +60,7 @@ const hasProjects = (await getProjects()).some((project) => !project.data.draft)
   :global(.game .start-menu) { width: 200px; }
   .title-core p { margin: 18px 0 0; font: 12px var(--font-mono); color: var(--muted); animation: hint-blink 1.2s steps(2) infinite; }
   @keyframes logo-float { 50% { transform: translateY(-6px); } }
-  @keyframes type-line { from { width: 0; } to { width: 42ch; } }
+  @keyframes type-line { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
   @keyframes hint-blink { 50% { opacity: .25; } }
   @media (max-height: 560px) { .hero { padding-block: 44px; } .home-core { gap: 12px; } .logo { width: 72px; height: 72px; } }
 </style>
