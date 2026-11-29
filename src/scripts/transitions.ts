@@ -1,5 +1,5 @@
 import { play, soundEnabled } from './sfx';
-import { readStorage, writeStorage } from './storage';
+import { writeStorage } from './storage';
 
 let leaving = false;
 let navigationTimer: number | undefined;
@@ -31,16 +31,15 @@ export function navigate(link: HTMLAnchorElement): void {
 }
 
 export function initTransitions(): void {
-  if (document.documentElement.dataset.page === 'home' && readStorage('session', 'arrive') === 'back') {
-    writeStorage('session', 'arrive', null);
-    document.querySelector('.hero')?.classList.add('return');
-  }
+  document.querySelector<HTMLElement>('.hero')?.addEventListener('animationend', (event) => {
+    if (event.animationName === 'return-home') document.documentElement.classList.remove('returning');
+  });
   window.addEventListener('pageshow', (event) => {
     if (!event.persisted) return;
     window.clearTimeout(navigationTimer);
     leaving = false;
-    document.documentElement.classList.remove('leaving');
-    document.querySelectorAll('.swirl, .fold, .return').forEach((element) => element.classList.remove('swirl', 'fold', 'return'));
+    document.documentElement.classList.remove('leaving', 'returning');
+    document.querySelectorAll('.swirl, .fold').forEach((element) => element.classList.remove('swirl', 'fold'));
     document.querySelectorAll('.flash, .fade').forEach((element) => element.classList.remove('go'));
   });
 }

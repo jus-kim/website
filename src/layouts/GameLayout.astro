@@ -23,6 +23,14 @@ const imageURL = new URL(image.src, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      try {
+        if (document.documentElement.dataset.page === 'home' && sessionStorage.getItem('arrive') === 'back') {
+          sessionStorage.removeItem('arrive');
+          document.documentElement.classList.add('returning');
+        }
+      } catch {}
+    </script>
     <meta name="generator" content={Astro.generator} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />

@@ -24,7 +24,7 @@
 .game .win.panel-swap { animation: unfold .18s cubic-bezier(.2,.9,.3,1) both; animation-delay: 0s; }
 .game .win.fold { animation: fold .2s cubic-bezier(.6,0,.9,.5) forwards; animation-delay: calc(var(--j, 0) * 70ms); }
 .hero.swirl { animation: swirl .8s cubic-bezier(.55,0,.85,.35) forwards; }
-.hero.return { animation: return-home .6s cubic-bezier(.2,.8,.3,1) both; }
+.returning .hero { animation: return-home .6s cubic-bezier(.2,.8,.3,1) both; }
 .flash, .fade { position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: 0; }
 .flash { background: #fff; }
 .fade { background: #000; }
