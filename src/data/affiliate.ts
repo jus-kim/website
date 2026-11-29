@@ -11,7 +11,7 @@ import computerCase from '../assets/affiliate/case.jpg';
 import primaryMonitor from '../assets/affiliate/monitor-1.jpg';
 import secondaryMonitor from '../assets/affiliate/monitor-2.jpg';
 import keyboard from '../assets/affiliate/q1-he.jpg';
-import primaryMouse from '../assets/affiliate/mouse.jpg';
+import primaryMouse from '../assets/affiliate/razer-viper-v4-pro.jpg';
 import secondaryMouse from '../assets/affiliate/mouse-2.jpg';
 import microphone from '../assets/affiliate/mic.jpg';
 import headphones from '../assets/affiliate/headphones.jpg';
