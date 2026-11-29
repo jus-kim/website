@@ -4,6 +4,7 @@ import GameLayout from '../layouts/GameLayout.astro';
 import Window from '../components/Window.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import SoundToggle from '../components/SoundToggle.astro';
+import LegalLinks from '../components/LegalLinks.astro';
 import logo from '../assets/logo.png';
 import { site } from '../data/site';
 import { bioLinks } from '../data/links';
@@ -26,7 +27,7 @@ import { bioLinks } from '../data/links';
       <ul class="back"><li><a class="cur" href="/" data-transition="back" data-help="Back to the main menu. (Esc)">← Back to main menu</a></li></ul>
     </Window>
     <footer class="game-foot">
-      <span>As an Amazon Associate I earn from qualifying purchases.</span>
+      <span>As an Amazon Associate I earn from qualifying purchases. · <LegalLinks /></span>
       <span><span class="keys">W/S ↑↓ move · Enter select · Esc back &nbsp;</span><SoundToggle /></span>
     </footer>
   </div>

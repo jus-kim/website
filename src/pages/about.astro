@@ -5,6 +5,7 @@ import Window from '../components/Window.astro';
 import Menu from '../components/Menu.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import SoundToggle from '../components/SoundToggle.astro';
+import LegalLinks from '../components/LegalLinks.astro';
 import portrait from '../assets/portrait.png';
 import { about, resume } from '../data/resume';
 import { getEngineeringLevel } from '../lib/level';
@@ -139,7 +140,7 @@ const sectionLabel = (id: string) => about.sections.find((section) => section.pa
       </Window>
     </div>
 
-    <footer class="about-footer"><span class="keys">{about.keys}</span><SoundToggle /></footer>
+    <footer class="about-footer"><LegalLinks /><span><span class="keys">{about.keys} &nbsp;</span><SoundToggle /></span></footer>
   </div>
 </GameLayout>
 

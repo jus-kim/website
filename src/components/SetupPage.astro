@@ -3,6 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import GameLayout from '../layouts/GameLayout.astro';
 import Window from './Window.astro';
 import SoundToggle from './SoundToggle.astro';
+import LegalLinks from './LegalLinks.astro';
 import { affiliate, setupTitles, type SetupTab } from '../data/affiliate';
 import { site } from '../data/site';
 import '../styles/setup.css';
@@ -99,7 +100,7 @@ const firstItem = groups.find((group) => group.tab === startTab)!.items[0];
     </Window>
 
     <footer class="setup-footer">
-      <span>As an Amazon Associate I earn from qualifying purchases.</span>
+      <span>As an Amazon Associate I earn from qualifying purchases. · <LegalLinks /></span>
       <span><span class="keys">W/S ↑↓ A/D ←→ move · Q/E PC/Lab · Enter open · Esc back &nbsp;</span><SoundToggle /></span>
     </footer>
   </div>

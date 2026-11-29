@@ -5,6 +5,7 @@ import Menu from '../components/Menu.astro';
 import HudFrame from '../components/HudFrame.astro';
 import CatPortraits from '../components/CatPortraits.astro';
 import SoundToggle from '../components/SoundToggle.astro';
+import LegalLinks from '../components/LegalLinks.astro';
 import { site } from '../data/site';
 import { getProjects } from '../lib/projects';
 import logo from '../assets/logo.png';
@@ -17,6 +18,7 @@ const hasProjects = (await getProjects()).some((project) => !project.data.draft)
     <CatPortraits fixed={false} />
     <HudFrame>
       <span class="keys" slot="top-left">W/S ↑↓ &nbsp;move<br />Enter &nbsp;select</span>
+      <LegalLinks slot="bottom-left" />
       <SoundToggle slot="bottom-right" />
     </HudFrame>
     <div class="home-core">
