@@ -25,7 +25,6 @@ import fan from '../assets/affiliate/fan.jpg';
 import rotaryTool from '../assets/affiliate/dremel.jpg';
 import editor from '../assets/affiliate/video-editor.jpg';
 import hotAir from '../assets/affiliate/hot-air.jpg';
-import secondaryIron from '../assets/affiliate/soldering-station-2.jpg';
 import microIron from '../assets/affiliate/soldering-station-3.jpg';
 import hotPlate from '../assets/affiliate/hot-plate.jpg';
 import holder from '../assets/affiliate/holder.jpg';
@@ -135,9 +134,9 @@ export const affiliate: Record<SetupTab, Item[]> = {
     },
     {
       slot: "Mouse 1",
-      name: "Razer DeathAdder V2 Pro",
-      blurb: "20K DPI optical sensor",
-      url: "https://amzn.to/4dCkF5Y",
+      name: "Razer Viper V4 Pro",
+      blurb: "49 g wireless, 50K DPI optical sensor",
+      url: "https://link.amazon/B0d6wM0BV",
       image: primaryMouse,
     },
     {
@@ -235,13 +234,6 @@ export const affiliate: Record<SetupTab, Item[]> = {
     },
     {
       slot: "Iron 2",
-      name: "Hakko FX888D",
-      blurb: "Digital soldering station",
-      url: "https://amzn.to/3XX4sCL",
-      image: secondaryIron,
-    },
-    {
-      slot: "Iron 3",
       name: "T210 station",
       blurb: "PID-controlled micro soldering",
       url: "https://amzn.to/3Bw1ayV",
