@@ -1,0 +1,110 @@
+---
+import { Image, getImage } from 'astro:assets';
+import GameLayout from '../layouts/GameLayout.astro';
+import Window from './Window.astro';
+import SoundToggle from './SoundToggle.astro';
+import { affiliate, setupTitles, type SetupTab } from '../data/affiliate';
+import { site } from '../data/site';
+import '../styles/setup.css';
+
+interface Props {
+  startTab: SetupTab;
+}
+
+const { startTab } = Astro.props;
+const tabs: SetupTab[] = ['pc', 'lab'];
+const metadata = {
+  pc: { title: 'My PC setup', description: 'The PC components and peripherals in my desktop setup.' },
+  lab: { title: 'My lab setup', description: 'The electronics tools and test equipment on my lab workbench.' },
+};
+const groups = await Promise.all(tabs.map(async (tab) => ({
+  tab,
+  columnLength: Math.ceil(affiliate[tab].length / 2),
+  items: await Promise.all(affiliate[tab].map(async (item) => ({
+    ...item,
+    detailImage: (await getImage({ src: item.image, width: 300, height: 300, fit: 'contain', format: 'webp' })).src,
+  }))),
+})));
+const firstItem = groups.find((group) => group.tab === startTab)!.items[0];
+---
+
+<GameLayout title={metadata[startTab].title} page="setup" description={metadata[startTab].description}>
+  <div class="setup-page" data-setup data-start-tab={startTab}>
+    <Window class="setup-help" index={0} aria-live="polite" data-help-text>
+      {firstItem.blurb}. Affiliate link.
+    </Window>
+
+    <Window class="setup-tabs" index={1}>
+      <h1>My setup</h1>
+      <nav class="setup-tab-list" aria-label="Setup">
+        {tabs.map((tab) => (
+          <a
+            class="setup-tab"
+            id={`setup-tab-${tab}`}
+            href={`/affiliate-store-my-${tab}/`}
+            data-setup-tab={tab}
+            data-title={`${metadata[tab].title} | ${site.name}`}
+            data-description={metadata[tab].description}
+            aria-current={tab === startTab ? 'page' : undefined}
+          >{tab === 'pc' ? 'PC' : 'Lab'}</a>
+        ))}
+      </nav>
+      <span class="setup-tab-hint">Q/E switch</span>
+    </Window>
+
+    <Window as="nav" class="setup-list menuw" id="setup-list" index={2} aria-label="Setup products" data-menu>
+      {groups.map(({ tab, items, columnLength }) => (
+        <section id={`setup-panel-${tab}`} data-setup-panel={tab} hidden={tab !== startTab} aria-labelledby={`setup-heading-${tab}`}>
+          <h2 id={`setup-heading-${tab}`}>{setupTitles[tab]}</h2>
+          <ul class="setup-items" style={`--rows: ${columnLength}`} data-column-length={columnLength}>
+            {items.map((item, index) => (
+              <li>
+                <a
+                  class:list={['cur', { sel: tab === startTab && index === 0 }]}
+                  tabindex={tab === startTab && index === 0 ? 0 : -1}
+                  href={item.url}
+                  target="_blank"
+                  rel="sponsored noopener"
+                  data-setup-item
+                  data-slot={item.slot}
+                  data-name={item.name}
+                  data-blurb={item.blurb}
+                  data-image={item.detailImage}
+                  data-help={`${item.blurb}. Affiliate link.`}
+                  aria-label={`${item.slot}: ${item.name}. ${item.blurb}. View on Amazon (opens in a new tab)`}
+                >
+                  <Image class="setup-thumb" src={item.image} alt="" width={96} height={96} fit="contain" format="webp" loading="lazy" />
+                  <span class="setup-slot">{item.slot}</span>
+                  <span class="setup-name">{item.name}</span>
+                  <span class="setup-blurb">{item.blurb}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <div class="setup-back">
+        <a class="cur" href="/links/" tabindex="-1" data-transition="back" data-help="Back to links. (Esc)">← Back to links</a>
+      </div>
+    </Window>
+
+    <Window as="aside" class="setup-detail" index={3} aria-label="Selected item">
+      <div class="setup-shot">
+        <img data-detail-image alt={firstItem.name} width="300" height="300" />
+      </div>
+      <span class="setup-slot" data-detail-slot>{firstItem.slot}</span>
+      <h3 data-detail-name>{firstItem.name}</h3>
+      <p data-detail-blurb>{firstItem.blurb}</p>
+      <a class="setup-buy" data-detail-buy data-sound="select" href={firstItem.url} target="_blank" rel="sponsored noopener">View on Amazon ↗</a>
+    </Window>
+
+    <footer class="setup-footer">
+      <span>As an Amazon Associate I earn from qualifying purchases.</span>
+      <span><span class="keys">W/S ↑↓ A/D ←→ move · Q/E PC/Lab · Enter open · Esc back &nbsp;</span><SoundToggle /></span>
+    </footer>
+  </div>
+</GameLayout>
+
+<script>
+  import '../scripts/setup';
+</script>

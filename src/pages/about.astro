@@ -1,0 +1,164 @@
+---
+import type { ImageMetadata } from 'astro';
+import GameLayout from '../layouts/GameLayout.astro';
+import Window from '../components/Window.astro';
+import Menu from '../components/Menu.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import SoundToggle from '../components/SoundToggle.astro';
+import portrait from '../assets/portrait.png';
+import { about, resume } from '../data/resume';
+import { getEngineeringLevel } from '../lib/level';
+import '../styles/about.css';
+
+const level = getEngineeringLevel();
+const sprites = import.meta.glob<ImageMetadata>('../assets/sprites/*.png', { eager: true, import: 'default' });
+const sprite = (name: string) => sprites[`../assets/sprites/${name}.png`];
+const menuItems = [
+  ...about.sections.map((section) => ({ ...section, href: `#${section.panel}` })),
+  { ...about.back, href: '/', transition: 'back' as const, separator: true },
+];
+const sectionLabel = (id: string) => about.sections.find((section) => section.panel === id)?.label;
+---
+
+<GameLayout title={about.title} description={about.description} page="about">
+  <div class="about-page">
+    <Window class="about-help" index={0} aria-live="polite" data-help-text>{about.sections[0].help}</Window>
+
+    <Window as="section" class="about-status" index={1} aria-label="Status">
+      <img class="about-portrait" src={portrait.src} width="96" height="96" alt={about.portraitAlt} />
+      <div class="about-status-copy">
+        <h1 class="about-name">{resume.name} <small>{about.handle}</small></h1>
+        <dl class="about-stats screen-only">
+          <dt>LV</dt>
+          <dd class="about-level" title={about.levelTitle} tabindex="0"><span data-engineering-years>{level.years}</span> <small>{about.levelSuffix}</small></dd>
+          <dt>Class</dt><dd>{about.headline}</dd>
+          <dt>Location</dt><dd>{about.location}</dd>
+          <dt>Next level</dt>
+          <dd><div class="about-progress" role="progressbar" aria-label="Progress to next engineering year" aria-valuemin="0" aria-valuemax="100" aria-valuenow={Math.round(level.progress * 100)} style={`--progress: ${level.progress * 100}%`} data-engineering-progress></div></dd>
+        </dl>
+        <div class="print-only about-print-contact">
+          <p>{resume.headline}</p>
+          <p>{resume.location} · <a href={`mailto:${resume.email}`}>{resume.email}</a></p>
+        </div>
+      </div>
+    </Window>
+
+    <Window class="about-socials" index={2}>
+      <SocialLinks links={about.socials} label="Social links" />
+    </Window>
+
+    <Menu class="about-menu" index={3} label="About menu" items={menuItems} />
+
+    <div class="about-panels">
+      <Window as="section" class="about-panel" id="story" index={4} data-section-panel aria-labelledby="story-heading">
+        <h2 id="story-heading">{sectionLabel('story')}</h2>
+        <div class="screen-only">
+          {about.story.map((paragraph) => <p>{paragraph.map((part) => (
+            'href' in part && part.href
+              ? <a href={part.href} target="_blank" rel="noopener">{part.text}</a>
+              : 'years' in part && part.years
+                ? <span data-engineering-years>{part.text}</span>
+                : part.text
+          ))}</p>)}
+        </div>
+        <p class="print-only">{resume.summary}</p>
+      </Window>
+
+      <Window as="section" class="about-panel" id="quests" index={4} data-section-panel aria-labelledby="quests-heading">
+        <h2 id="quests-heading">{sectionLabel('quests')}</h2>
+        <div class="screen-only">
+          {about.experience.map((position) => (
+            <article class="about-entry">
+              <div class="about-entry-heading"><h3>{position.role} <span>· {position.org}</span></h3><span class="about-year">{position.years}</span></div>
+              <p>{position.blurb}</p>
+            </article>
+          ))}
+        </div>
+        <div class="print-only">
+          {resume.experience.map((position) => (
+            <article class="about-entry">
+              <div class="about-entry-heading"><h3>{position.role} <span>· {position.org}</span></h3><span class="about-year">{position.start}{position.end && ` – ${position.end}`}</span></div>
+              <ul>{position.bullets.map((bullet) => <li>{bullet}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+      </Window>
+
+      <Window as="section" class="about-panel" id="projects" index={4} data-section-panel aria-labelledby="about-projects-heading">
+        <h2 id="about-projects-heading">{sectionLabel('projects')}</h2>
+        <div class="screen-only">
+          {about.projects.map((project) => (
+            <article class="about-entry">
+              <div class="about-entry-heading"><h3><img class="about-icon" src={sprite(project.icon).src} width="26" height="26" alt="" aria-hidden="true" />{project.name} <span>· <a href={project.url} target="_blank" rel="noopener">{project.linkLabel}</a></span></h3></div>
+              <p>{project.blurb}</p>
+            </article>
+          ))}
+        </div>
+        <div class="print-only">
+          {resume.projects?.map((project) => (
+            <article class="about-entry">
+              <h3>{project.url ? <a href={project.url}>{project.name}</a> : project.name}</h3>
+              <p>{project.blurb}</p>
+            </article>
+          ))}
+        </div>
+      </Window>
+
+      <Window as="section" class="about-panel" id="training" index={4} data-section-panel aria-labelledby="training-heading">
+        <h2 id="training-heading">{sectionLabel('training')}</h2>
+        {about.education.map((education) => (
+          <article class="about-entry">
+            <div class="about-entry-heading">
+              <h3>{education.degree} <span>· {education.school}</span></h3>
+              <span class="about-year about-rating">
+                <img class="about-orb" src={sprite(`orb-${education.color}`).src} width="22" height="22" alt="" aria-hidden="true" />
+                <span class="about-stars" role="img" aria-label={education.rating}>
+                  {[1, 2, 3].map((rating) => <img src={sprite(`star-${rating > education.level ? 'dim-' : ''}${education.color}`).src} width="30" height="30" alt="" aria-hidden="true" />)}
+                </span>
+                {education.year}
+              </span>
+            </div>
+            <p>{education.blurb}</p>
+          </article>
+        ))}
+      </Window>
+
+      <Window as="section" class="about-panel" id="toolbox" index={4} data-section-panel aria-labelledby="toolbox-heading">
+        <h2 id="toolbox-heading">{sectionLabel('toolbox')}</h2>
+        <div class="about-toolbox screen-only">
+          {about.toolbox.map((group) => (
+            <section>
+              <h3><img class="about-icon" src={sprite(group.icon).src} width="26" height="26" alt="" aria-hidden="true" />{group.group}</h3>
+              <ul>{group.items.map((item) => <li>{item}</li>)}</ul>
+            </section>
+          ))}
+        </div>
+        <dl class="print-only about-print-skills">
+          {resume.skills.map((skill) => <div><dt>{skill.group}</dt><dd>{skill.items.join(', ')}</dd></div>)}
+        </dl>
+      </Window>
+    </div>
+
+    <footer class="about-footer"><span class="keys">{about.keys}</span><SoundToggle /></footer>
+  </div>
+</GameLayout>
+
+<script>
+  import { getEngineeringLevel } from '../lib/level';
+
+  const updateLevel = () => {
+    const { years, progress } = getEngineeringLevel();
+    document.querySelectorAll<HTMLElement>('[data-engineering-years]').forEach((element) => {
+      element.textContent = String(years);
+    });
+    const bar = document.querySelector<HTMLElement>('[data-engineering-progress]');
+    bar?.style.setProperty('--progress', `${progress * 100}%`);
+    bar?.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
+  };
+
+  updateLevel();
+  window.addEventListener('pageshow', updateLevel);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') updateLevel();
+  });
+</script>

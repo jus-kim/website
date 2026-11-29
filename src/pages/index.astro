@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import GameLayout from '../layouts/GameLayout.astro';
+import Menu from '../components/Menu.astro';
+import HudFrame from '../components/HudFrame.astro';
+import CatPortraits from '../components/CatPortraits.astro';
+import SoundToggle from '../components/SoundToggle.astro';
+import { site } from '../data/site';
+import { getProjects } from '../lib/projects';
+import logo from '../assets/logo.png';
+
+const hasProjects = (await getProjects()).some((project) => !project.data.draft);
+---
+
+<GameLayout title="Home" page="home">
+  <div class="title-screen" data-title-screen hidden role="dialog" aria-modal="true" aria-label="Start">
+    <div class="title-core">
+      <Image src={logo} alt={`${site.name} logo`} width={88} height={88} loading="eager" />
+      <Menu class="start-menu" label="Start" items={[
+        { label: 'Start ♪', href: '#main-content', start: 'on' },
+        { label: 'Start muted', href: '#main-content', start: 'off' },
+      ]} />
+      <p class="keys">W/S or ↑↓ · Enter</p>
+    </div>
+  </div>
+  <section class="hero" aria-labelledby="home-title">
+    <CatPortraits fixed={false} />
+    <HudFrame>
+      <span class="keys" slot="top-left">W/S ↑↓ &nbsp;move<br />Enter &nbsp;select</span>
+      <SoundToggle slot="bottom-right" />
+    </HudFrame>
+    <div class="home-core">
+      <Image class="logo" src={logo} alt={`${site.name} logo`} width={104} height={104} loading="eager" fetchpriority="high" />
+      <h1 id="home-title">{site.name}</h1>
+      <p class="tagline"><span class="typed">{site.tagline}</span></p>
+      <Menu class="home-menu" label="Main menu" items={[
+        { label: 'Projects', href: '/projects/', disabled: !hasProjects },
+        { label: 'About Me', href: '/about/', transition: 'encounter', fanfare: true },
+        { label: 'Videos', href: 'https://www.youtube.com/@juskim', external: true },
+        { label: 'Store', href: 'https://moddo.io/', external: true },
+        { label: 'Links', href: '/links/', transition: 'encounter' },
+      ]} />
+    </div>
+  </section>
+</GameLayout>
+
+<style>
+  .hero { position: relative; isolation: isolate; min-height: 100svh; display: grid; place-items: center; padding: 72px 16px; background: radial-gradient(700px 420px at 50% 50%, var(--glow), transparent 70%); }
+  .home-core, .title-core { display: grid; justify-items: center; gap: 22px; text-align: center; }
+  .logo { display: block; width: 104px; animation: logo-float 4s ease-in-out infinite; }
+  h1 { margin: 0; font-size: clamp(34px, 6vw, 52px); font-weight: 800; letter-spacing: .04em; }
+  .tagline { margin: -8px 0 0; font: 500 clamp(10px, calc((100vw - 32px) / 25.6), 16px) var(--font-mono); white-space: nowrap; color: #dfe5f5; text-shadow: var(--win-shadow); letter-spacing: .01em; }
+  .typed { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; letter-spacing: normal; animation: type-line 1.8s steps(42) .5s both; }
+  :global(.game .home-menu), :global(.game .start-menu) { width: 220px; text-align: left; padding: 10px 18px 10px 22px; --cursor-left: -46px; --cursor-width: 36px; --cursor-height: 20px; }
+  :global(.game .home-menu ul), :global(.game .start-menu ul) { padding: 4px 0; }
+  :global(.home-menu li), :global(.start-menu li) { line-height: 1; }
+  :global(.home-menu .cur), :global(.start-menu .cur) { padding: 3px 0 3px 4px; font-size: 20px; }
+  .title-screen { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; background: var(--bg); transition: opacity .6s, visibility .6s; }
+  .title-screen.dismissed { opacity: 0; visibility: hidden; }
+  :global(.game .start-menu) { width: 200px; }
+  .title-core p { margin: 18px 0 0; font: 12px var(--font-mono); color: var(--muted); animation: hint-blink 1.2s steps(2) infinite; }
+  @keyframes logo-float { 50% { transform: translateY(-6px); } }
+  @keyframes type-line { from { width: 0; } to { width: 42ch; } }
+  @keyframes hint-blink { 50% { opacity: .25; } }
+  @media (max-height: 560px) { .hero { padding-block: 44px; } .home-core { gap: 12px; } .logo { width: 72px; height: 72px; } }
+</style>

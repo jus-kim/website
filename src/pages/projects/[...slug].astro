@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import YouTube from '../../components/YouTube.astro';
+import { formatProjectDate, getProjects } from '../../lib/projects';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+---
+
+<BaseLayout title={data.title} description={data.summary} image={data.cover} type="article" noindex={data.draft}>
+  <article class="project">
+    <header class="page-header">
+      <a href="/projects/">← All projects</a>
+      {data.draft && <p class="draft-notice">Draft preview · This project is excluded from production builds.</p>}
+      <h1>{data.title}</h1>
+      <time class="muted caption-2" datetime={data.date.toISOString()}>{formatProjectDate(data.date)}</time>
+      {data.tags.length > 0 && <ul class="tags caption-2" aria-label="Tags">{data.tags.map((tag) => <li>{tag}</li>)}</ul>}
+      <p class="summary">{data.summary}</p>
+      {data.repo && <a class="button" href={data.repo} target="_blank" rel="noopener noreferrer">View source repository</a>}
+    </header>
+    {data.cover && <Image class="project-cover" src={data.cover} alt={data.title} width={1100} loading="eager" />}
+    {data.youtubeId && <div class="project-video"><YouTube id={data.youtubeId} title={data.title} /></div>}
+    <div class="prose"><Content /></div>
+  </article>
+</BaseLayout>
+
+<style>
+  .project { max-width: 70ch; margin-inline: auto; }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; margin: var(--space-4) 0; padding: 0; }
+  .tags li { border: 1px solid var(--color-border); border-radius: 9999px; padding: var(--space-1) var(--space-3); }
+  .summary { color: var(--color-muted); }
+  .draft-notice { padding: var(--space-3); border: 1px solid var(--color-border); border-radius: 0.5rem; background: var(--color-surface); }
+  .project-cover { display: block; width: 100%; height: auto; border-radius: 0.5rem; margin-bottom: var(--space-8); }
+  .project-video { margin-bottom: var(--space-8); }
+</style>

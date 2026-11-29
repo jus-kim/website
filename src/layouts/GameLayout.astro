@@ -1,0 +1,60 @@
+---
+import { getImage } from 'astro:assets';
+import CatPortraits from '../components/CatPortraits.astro';
+import { site } from '../data/site';
+import socialImage from '../assets/hero.jpg';
+import '../styles/global.css';
+import '../styles/game.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  page: 'home' | 'links' | 'about' | 'setup';
+}
+const { title, description = site.description, page } = Astro.props;
+const fullTitle = `${title} | ${site.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = await getImage({ src: socialImage, width: 1200, format: 'jpg' });
+const imageURL = new URL(image.src, Astro.site);
+---
+
+<!doctype html>
+<html lang="en" class="game" data-page={page}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageURL} />
+    <meta property="og:image:alt" content={`${site.name}'s cat at the workbench`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageURL} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+  </head>
+  <body>
+    <a class="game-skip" href="#main-content">Skip to content</a>
+    {(page === 'links' || page === 'setup') && <CatPortraits />}
+    <main id="main-content" tabindex="-1"><slot /></main>
+    <div class="flash" aria-hidden="true"></div>
+    <div class="fade" aria-hidden="true"></div>
+    <script>
+      import { initSound } from '../scripts/sfx';
+      import { initTransitions } from '../scripts/transitions';
+      import { initMenus } from '../scripts/menu';
+      initSound();
+      initTransitions();
+      initMenus();
+    </script>
+  </body>
+</html>

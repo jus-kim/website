@@ -1,0 +1,45 @@
+---
+import Window from './Window.astro';
+
+interface MenuItem {
+  label: string;
+  href?: string;
+  external?: boolean;
+  disabled?: boolean;
+  help?: string;
+  panel?: string;
+  transition?: 'encounter' | 'back' | 'fold';
+  separator?: boolean;
+  fanfare?: boolean;
+  start?: 'on' | 'off';
+}
+interface Props {
+  items: MenuItem[];
+  label: string;
+  class?: string;
+  index?: number;
+}
+const { items, label, class: className, index = 0 } = Astro.props;
+---
+
+<Window as="nav" class:list={['menuw', className]} index={index} aria-label={label}>
+  <ul>
+    {items.map((item, i) => <>
+      {item.separator && <li class="sep" aria-hidden="true"></li>}
+      <li><a
+        class:list={['cur', { off: item.disabled, sel: i === 0 }]}
+        href={item.disabled ? undefined : item.href}
+        role={item.disabled ? 'link' : undefined}
+        aria-disabled={item.disabled ? 'true' : undefined}
+        tabindex={i === 0 ? 0 : -1}
+        target={item.external ? '_blank' : undefined}
+        rel={item.external ? 'noopener' : undefined}
+        data-help={item.help}
+        data-panel={item.panel}
+        data-transition={item.transition}
+        data-fanfare={item.fanfare}
+        data-start={item.start}
+      >{item.label}</a></li>
+    </>)}
+  </ul>
+</Window>

@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import GameLayout from '../layouts/GameLayout.astro';
+import Window from '../components/Window.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import SoundToggle from '../components/SoundToggle.astro';
+import logo from '../assets/logo.png';
+import { site } from '../data/site';
+import { bioLinks } from '../data/links';
+---
+
+<GameLayout title="Links" page="links" description={`Find ${site.name} on social media, support the channel, and browse my favourite gear.`}>
+  <div class="links-page">
+    <header class="links-head">
+      <a href="/" data-transition="back" aria-label={`${site.name} home`}><Image src={logo} alt={`${site.name} logo`} width={72} height={72} loading="eager" /></a>
+      <h1>{site.name}</h1>
+      <a class="email" href={bioLinks.email.href}>{bioLinks.email.label}</a>
+    </header>
+    <Window class="help" index={0} data-help-text aria-live="polite">{bioLinks.support.help}</Window>
+    <Window class="links-socials" index={1}><SocialLinks links={bioLinks.socials} label="Socials" /></Window>
+    <Window as="nav" class="links-list menuw" index={2} aria-label="Links">
+      <h2>Support</h2>
+      <ul><li><a class="cur highlight sel" href={bioLinks.support.href} target="_blank" rel="noopener" data-help={bioLinks.support.help}>{bioLinks.support.label}<small>{bioLinks.support.detail}</small></a></li></ul>
+      <h2>Gear · affiliate</h2>
+      <ul>{bioLinks.gear.map((link) => <li><a class="cur" href={link.href} data-help={link.help} data-transition={link.transition} target={link.sponsored ? '_blank' : undefined} rel={link.sponsored ? 'sponsored noopener' : undefined}>{link.label}<small>{link.detail}</small></a></li>)}</ul>
+      <ul class="back"><li><a class="cur" href="/" data-transition="back" data-help="Back to the main menu. (Esc)">← Back to main menu</a></li></ul>
+    </Window>
+    <footer class="game-foot">
+      <span>As an Amazon Associate I earn from qualifying purchases.</span>
+      <span><span class="keys">W/S ↑↓ move · Enter select · Esc back &nbsp;</span><SoundToggle /></span>
+    </footer>
+  </div>
+</GameLayout>
+
+<style>
+  .links-page { width: min(620px, 100%); margin: 0 auto; padding: 28px 16px 40px; display: grid; gap: 8px; }
+  .links-head { display: grid; justify-items: center; gap: 6px; margin-bottom: 14px; text-align: center; }
+  .links-head img { display: block; width: 72px; }
+  h1 { margin: 4px 0 0; font-size: 28px; font-weight: 800; letter-spacing: .04em; }
+  .email { font: 13px var(--font-mono); color: var(--muted); }
+  .email:hover { color: var(--tako-orange); }
+  :global(.links-socials) { padding: 10px 12px; }
+  :global(.links-list) { padding: 10px 18px 12px 26px; }
+  h2 { margin: 12px 0 4px; font: 700 13px var(--font-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--win-label); }
+  h2:first-child { margin-top: 2px; }
+  .cur { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; min-height: 40px; padding: 8px 2px 8px 4px; font-size: 18px; border-radius: 4px; }
+  .cur small { font-size: 14px; color: var(--win-soft); white-space: nowrap; }
+  .cur.highlight { color: #ffe1a8; }
+  .cur.sel { background: #ffffff10; }
+  .back { margin-top: 10px; border-top: 1px solid #ffffff22; padding-top: 6px; }
+  @media (max-width: 420px) { :global(.links-list) { padding-left: 22px; } .cur { font-size: 17px; } }
+</style>

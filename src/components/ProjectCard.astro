@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { formatProjectDate } from '../lib/projects';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { data } = project;
+const href = `/projects/${project.id}/`;
+---
+
+<article class="project-card">
+  {data.cover && (
+    <a class="cover-link" href={href} tabindex="-1" aria-hidden="true">
+      <Image src={data.cover} alt={data.title} width={640} class="cover" loading="lazy" />
+    </a>
+  )}
+  <div class="card-copy">
+    <div class="metadata caption-2">
+      <time datetime={data.date.toISOString()}>{formatProjectDate(data.date)}</time>
+      {data.draft && <span class="draft">Draft</span>}
+    </div>
+    <h2 class="heading-5"><a href={href}>{data.title}</a></h2>
+    <p>{data.summary}</p>
+    {data.tags.length > 0 && (
+      <ul class="tags caption-2" aria-label="Tags">
+        {data.tags.map((tag) => <li>{tag}</li>)}
+      </ul>
+    )}
+  </div>
+</article>
+
+<style>
+  .project-card {
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    background: var(--color-surface);
+  }
+  .cover-link { display: block; }
+  .cover { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .card-copy { padding: var(--space-6); }
+  .metadata { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); color: var(--color-muted); }
+  .draft { border: 1px solid var(--color-border); padding: 0 var(--space-2); border-radius: 0.25rem; }
+  h2 { margin-block: var(--space-3); }
+  h2 a { color: var(--color-text); text-decoration: none; }
+  h2 a:hover { color: var(--color-accent); text-decoration: underline; }
+  p { margin: 0; color: var(--color-muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: 0; margin: var(--space-4) 0 0; }
+  .tags li { border: 1px solid var(--color-border); border-radius: 9999px; padding: var(--space-1) var(--space-3); }
+</style>

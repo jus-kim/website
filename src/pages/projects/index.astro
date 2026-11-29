@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects } from '../../lib/projects';
+
+const projects = await getProjects();
+const tags = [...new Set(projects.flatMap((project) => project.data.tags))].sort((a, b) => a.localeCompare(b));
+---
+
+<BaseLayout title="Projects" description="Projects from a professional tinkerer and occasional engineer, with build notes, videos, and source files.">
+  <header class="page-header">
+    <h1>Projects</h1>
+    <p class="muted">Things I tinkered with, and occasionally engineered.</p>
+  </header>
+
+  {projects.length > 0 ? (
+    <section aria-label="All projects" data-project-browser>
+      {tags.length > 0 && (
+        <fieldset class="filters" hidden>
+          <legend class="title-3">Filter by tag</legend>
+          <div class="filter-buttons">
+            <button class="filter button-sm" type="button" data-tag="" aria-pressed="true">All projects</button>
+            {tags.map((tag) => <button class="filter button-sm" type="button" data-tag={tag} aria-pressed="false">{tag}</button>)}
+          </div>
+        </fieldset>
+      )}
+      <p class="filter-status muted caption-2" data-filter-status aria-live="polite" aria-atomic="true" hidden></p>
+      <ul class="grid project-list">
+        {projects.map((project) => (
+          <li data-project-tags={JSON.stringify(project.data.tags)}><ProjectCard project={project} /></li>
+        ))}
+      </ul>
+    </section>
+  ) : (
+    <section class="empty-state" aria-labelledby="empty-title">
+      <h2 id="empty-title" class="heading-5">Projects coming soon</h2>
+      <p class="muted">Build notes, videos, and source files will appear here.</p>
+      <a href="/links/">Find me online</a>
+    </section>
+  )}
+<script is:inline>
+  document.querySelectorAll('[data-project-browser]').forEach((browser) => {
+    const filters = browser.querySelector('.filters');
+    const status = browser.querySelector('[data-filter-status]');
+    const cards = Array.from(browser.querySelectorAll('[data-project-tags]'));
+    if (!filters || !status) return;
+    const buttons = Array.from(filters.querySelectorAll('button[data-tag]'));
+    filters.hidden = false;
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const tag = button.dataset.tag;
+        let visible = 0;
+        cards.forEach((card) => {
+          const matches = !tag || JSON.parse(card.dataset.projectTags || '[]').includes(tag);
+          card.hidden = !matches;
+          if (matches) visible += 1;
+        });
+        buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+        status.hidden = false;
+        status.textContent = `${visible} ${visible === 1 ? 'project' : 'projects'}${tag ? ` tagged ${tag}` : ''}`;
+      });
+    });
+  });
+</script>
+</BaseLayout>
+
+<style>
+  .filters { min-width: 0; padding: 0; margin: 0 0 var(--space-6); border: 0; }
+  .filters legend { padding: 0; margin-bottom: var(--space-3); }
+  .filter-buttons { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .filter { min-height: 44px; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: 9999px; color: var(--color-text); background: var(--color-surface); cursor: pointer; }
+  .filter:hover { border-color: var(--color-accent); }
+  .filter[aria-pressed='true'] { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-bg); }
+  .filter:active { transform: translateY(1px); }
+  .filter-status { margin: 0 0 var(--space-4); }
+  .project-list { list-style: none; padding: 0; margin: 0; }
+  .project-list > li { min-width: 0; }
+  .project-list > li[hidden] { display: none; }
+  .empty-state { padding: var(--space-8); border: 1px solid var(--color-border); border-radius: 1rem; background: var(--color-surface); }
+  .empty-state h2 { margin-top: 0; }
+</style>
