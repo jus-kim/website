@@ -8,14 +8,14 @@ const { fixed = true } = Astro.props;
 <div class:list={['cat-portraits', { fixed }]} style={`--nibbles:url('${nibbles.src}');--loki:url('${loki.src}')`} aria-hidden="true"></div>
 
 <style>
-  .cat-portraits { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .cat-portraits { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
   .cat-portraits.fixed { position: fixed; }
   .cat-portraits::before, .cat-portraits::after { content: ''; position: absolute; background-repeat: no-repeat; background-size: contain; }
   .cat-portraits::before { mask-image: linear-gradient(to right, transparent, #000 2px, #000 calc(100% - 2px), transparent), linear-gradient(to bottom, transparent, #000 2px, #000 calc(100% - 2px), transparent); mask-composite: intersect; }
   .cat-portraits::before { top: 0; right: max(0px, calc((100% - 1180px)/2)); width: min(42vw, 540px); aspect-ratio: 3/4; background-image: var(--nibbles); background-position: top right; opacity: .6; }
   .cat-portraits::after { bottom: 0; left: max(0px, calc((100% - 1180px)/2)); width: min(40vw, 520px); aspect-ratio: 640/446; background-image: var(--loki); background-position: bottom left; opacity: .45; }
   @media (max-width: 640px) {
-    .cat-portraits::before { width: 62vw; opacity: .3; }
+    .cat-portraits::before { right: -11vw; width: 62vw; opacity: .3; }
     .cat-portraits::after { width: 70vw; opacity: .28; }
   }
   @media print { .cat-portraits { display: none; } }
